@@ -5,13 +5,7 @@
   "name": "SecLib",
   "category": "Structural",
   "status": "live",
-  "homepageUrl": "https://openengtools.com",
+  "homepageUrl": "https://www.openengtools.com",
   "processing": "local",
-  "offline": true,
-  "brandBridge": {
-    "version": "1.0.0",
-    "mode": "bar",
-    "tone": "light",
-    "behavior": "static"
-  }
+  "offline": true
 }

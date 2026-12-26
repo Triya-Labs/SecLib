@@ -7,7 +7,6 @@ type InstallPromptEvent = Event & {
 
 /** Service worker registration, update prompt and install prompt. */
 export function usePwa() {
-  const [offlineReady, setOfflineReady] = useState(false);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
@@ -58,10 +57,8 @@ export function usePwa() {
         };
         track(registration.installing);
         registration.addEventListener("updatefound", () => track(registration.installing));
-        return container.ready;
       })
-      .then(() => setOfflineReady(true))
-      .catch(() => setOfflineReady(false));
+      .catch((error) => console.warn("Offline support is unavailable.", error));
 
     return () => {
       container.removeEventListener("controllerchange", onControllerChange);
@@ -78,7 +75,6 @@ export function usePwa() {
   }
 
   return {
-    offlineReady,
     updateReady: waiting !== null,
     applyUpdate: () => waiting?.postMessage("SKIP_WAITING"),
     canInstall: installPrompt !== null,

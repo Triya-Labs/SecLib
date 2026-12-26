@@ -3,7 +3,7 @@
   "title": "Open Engineering Tools application metadata",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "name", "category", "status", "canonicalUrl", "homepageUrl", "processing", "offline", "brandBridge"],
+  "required": ["schemaVersion", "id", "name", "category", "status", "canonicalUrl", "homepageUrl", "processing", "offline"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },

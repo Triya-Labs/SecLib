@@ -5,12 +5,12 @@ import SectionDiagram from "./components/SectionDiagram";
 import CompareWorkspace from "./components/CompareWorkspace";
 import EquivalentWorkspace from "./components/EquivalentWorkspace";
 import PropertyAudit from "./components/PropertyAudit";
-import OetBrandBridge from "./components/OetBrandBridge";
 import {
   BookmarkIcon,
   CheckIcon,
   ChevronIcon,
   DownloadIcon,
+  HomeIcon,
   MoonIcon,
   PrintIcon,
   ScaleIcon,
@@ -73,7 +73,7 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [compareIds, setCompareIds] = useState<string[]>([]);
-  const { offlineReady, updateReady, applyUpdate, canInstall, install } = usePwa();
+  const { updateReady, applyUpdate, canInstall, install } = usePwa();
   const [notice, setNotice] = useState("");
   const [view, setView] = useState<View>("browse");
   const [catalogueBusy, setCatalogueBusy] = useState(false);
@@ -283,12 +283,6 @@ export default function Home() {
   if (loadError) {
     return (
       <main className="app-shell">
-        <OetBrandBridge
-          toolName="SecLib"
-          mode="bar"
-          tone="light"
-          behavior="static"
-        />
         <section className="load-state">
           <WarningIcon />
           <h1>The steel catalogue could not be opened.</h1>
@@ -301,12 +295,6 @@ export default function Home() {
 
   return (
     <main className="app-shell">
-      <OetBrandBridge
-        toolName="SecLib"
-        mode="bar"
-        tone="light"
-        behavior="static"
-      />
       <header className="topbar">
         <div className="brand">
           <span className="brand-eyebrow">Open Engineering Tools</span>
@@ -371,15 +359,15 @@ export default function Home() {
             {theme === "light" ? <SunIcon /> : <MoonIcon />}
           </button>
           {canInstall && (
-            <button className="icon-button" onClick={() => void install()} title="Install SecLib on this device">
+            <button className="icon-button" onClick={() => void install()} aria-label="Install" title="Install SecLib on this device">
               <DownloadIcon />
               <span>Install</span>
             </button>
           )}
-          <div className={`offline-pill ${offlineReady ? "ready" : ""}`}>
-            <span className="status-dot" />
-            {offlineReady ? "Offline ready" : catalogueBusy ? "Loading catalogue…" : "Preparing offline…"}
-          </div>
+          <a className="icon-button" href="https://www.openengtools.com" aria-label="Home" title="Open Engineering Tools home">
+            <HomeIcon />
+            <span>Home</span>
+          </a>
         </div>
       </header>
 
