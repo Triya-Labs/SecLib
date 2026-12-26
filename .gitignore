@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.env
+.env.*
+*.tsbuildinfo
+property-audit.csv
+
+# Raw catalogue: this repository is public, so keep it local only
+catalogue-source/
