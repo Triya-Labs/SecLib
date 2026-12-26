@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { auditSection, propertiesFromDimensions } from "../app/lib/section-audit.ts";
+import { correctSection } from "../scripts/catalogue-corrections.mjs";
+import { readCatalogue } from "../scripts/read-catalogue.mjs";
 
 const near = (actual, expected, pct) =>
   assert.ok(Math.abs(actual / expected - 1) * 100 < pct, `${actual} is not within ${pct}% of ${expected}`);
@@ -48,4 +50,38 @@ test("wrong and zero values are flagged, correct ones are not", () => {
 
 test("records without enough dimensions are skipped", () => {
   assert.equal(propertiesFromDimensions({ family: "hollow", dimensions: { h: 315 } }), null);
+});
+
+test("corrections keep the source value and pass the audit", () => {
+  const source = {
+    database: "MEXICAN", designation: "OR127X7.9", family: "hollow",
+    dimensions: { h: 127, b: 127, t: 7.9 },
+    properties: { mass: 28.41, area: 36.19, ix: 83.66, iy: 83.66, sx: 131.42, sy: 131.42, rx: 1.52, ry: 1.52, j: 1334.6 },
+  };
+  const fixed = correctSection(source);
+  assert.equal(fixed.properties.ix, 836.6);
+  near(fixed.properties.rx, 4.8, 1);
+  assert.equal(fixed.corrections.was.ix, 83.66);
+  assert.equal(source.properties.ix, 83.66);
+  assert.ok(auditSection(source).some((check) => !check.ok));
+  assert.ok(auditSection(fixed).every((check) => check.ok));
+
+  const untouched = { ...source, designation: "OR100X5" };
+  assert.equal(correctSection(untouched), untouched);
+});
+
+test("every corrected section passes the audit, except the known open ones", () => {
+  const { regions, readShard } = readCatalogue();
+  const open = [];
+  let corrected = 0;
+  for (const region of regions) {
+    for (const [, , designation, , family, dimensions, properties, , corrections] of readShard(region.key)) {
+      if (!corrections) continue;
+      corrected += 1;
+      if (auditSection({ family, dimensions, properties }).some((check) => !check.ok)) open.push(designation);
+    }
+  }
+  assert.ok(corrected > 400);
+  // Only their minor inertia was clear; their thicknesses still do not fit.
+  assert.deepEqual(open.sort(), ["M125X75", "M150X75", "M200X100", "M250X125", "M300X150"]);
 });

@@ -24,7 +24,7 @@ test("every regional shard decodes to the expected sections", () => {
     if (source) {
       const original = source.sections.filter((section) => section.region === region.key);
       assert.deepEqual(
-        rows.map((row) => [row[0], row[2], row[6].area]),
+        rows.map((row) => [row[0], row[2], row[8]?.was.area ?? row[6].area]),
         original.map((section) => [section.id, section.designation, section.properties.area]),
       );
     }

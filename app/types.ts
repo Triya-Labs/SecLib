@@ -40,6 +40,11 @@ export type SectionProperties = {
   shearCentreY?: number;
 };
 
+export type SectionCorrections = {
+  note: string;
+  was: Partial<Record<keyof SectionDimensions | keyof SectionProperties, number>>;
+};
+
 export type SteelSection = {
   id: string;
   database: string;
@@ -55,6 +60,8 @@ export type SteelSection = {
   dimensions: SectionDimensions;
   properties: SectionProperties;
   geometryComplete: boolean;
+  /** Set when the build corrected this record. `was` holds the source values. */
+  corrections?: SectionCorrections;
   searchText: string;
 };
 

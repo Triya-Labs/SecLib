@@ -149,62 +149,62 @@ export const CATALOGUE_FAMILIES = [
 ] as const;
 export const CATALOGUE_SHARDS = {
   "united-states": {
-    "file": "/catalogue/34a7ccc5955f67.sdb",
+    "file": "/catalogue/0e4b850604521f.sdb",
     "salt": 17,
     "count": 1073
   },
   "australia": {
-    "file": "/catalogue/78c5633952e2cf.sdb",
+    "file": "/catalogue/5b01f9a6cccc15.sdb",
     "salt": 36,
     "count": 278
   },
   "china": {
-    "file": "/catalogue/cfb02bbcb9bd5f.sdb",
+    "file": "/catalogue/2da99a6be4e677.sdb",
     "salt": 55,
     "count": 508
   },
   "europe": {
-    "file": "/catalogue/5baea216eced3f.sdb",
+    "file": "/catalogue/c70ce330dfb410.sdb",
     "salt": 74,
     "count": 475
   },
   "germany": {
-    "file": "/catalogue/98f7367ab95a69.sdb",
+    "file": "/catalogue/4b64fe8ed4912d.sdb",
     "salt": 93,
     "count": 316
   },
   "india": {
-    "file": "/catalogue/5bddb9ceab646c.sdb",
+    "file": "/catalogue/68667ad0751a7b.sdb",
     "salt": 112,
     "count": 278
   },
   "japan": {
-    "file": "/catalogue/8b8caafb764fc5.sdb",
+    "file": "/catalogue/4d70a7d6f2afb1.sdb",
     "salt": 131,
     "count": 123
   },
   "south-korea": {
-    "file": "/catalogue/c15da449099805.sdb",
+    "file": "/catalogue/c196e3b99b3887.sdb",
     "salt": 150,
     "count": 127
   },
   "mexico": {
-    "file": "/catalogue/304e00f36132d8.sdb",
+    "file": "/catalogue/37adde9ccb5398.sdb",
     "salt": 169,
     "count": 815
   },
   "south-africa": {
-    "file": "/catalogue/0fdec05f6fa327.sdb",
+    "file": "/catalogue/e9ae2671457ffa.sdb",
     "salt": 188,
     "count": 246
   },
   "taiwan": {
-    "file": "/catalogue/b56a94480b81c5.sdb",
+    "file": "/catalogue/1dc019dcd9da72.sdb",
     "salt": 207,
     "count": 467
   },
   "united-kingdom": {
-    "file": "/catalogue/a51055c7ad12ea.sdb",
+    "file": "/catalogue/4485cae00c22bb.sdb",
     "salt": 226,
     "count": 217
   }

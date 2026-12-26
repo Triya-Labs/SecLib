@@ -2461,6 +2461,11 @@ select:focus-visible {
   margin: 0;
 }
 
+.property-audit summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
 .property-audit ul {
   margin: 8px 0;
   padding-left: 18px;

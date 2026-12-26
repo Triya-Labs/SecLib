@@ -1,5 +1,6 @@
 import type {
   Catalogue,
+  SectionCorrections,
   SectionDimensions,
   SectionProperties,
   SteelSection,
@@ -22,6 +23,7 @@ type PackedSection = [
   dimensions: SectionDimensions,
   properties: SectionProperties,
   geometryComplete: boolean,
+  corrections?: SectionCorrections,
 ];
 
 const regionCache = new Map<RegionKey, Promise<SteelSection[]>>();
@@ -91,6 +93,7 @@ export function loadCatalogueRegion(regionKey: string): Promise<SteelSection[]> 
       dimensions: row[5],
       properties: row[6],
       geometryComplete: row[7],
+      corrections: row[8],
       searchText: `${row[2]} ${row[1]} ${region.label} ${familyLabels.get(row[4]) ?? row[4]}`.toLowerCase(),
     }));
   })();

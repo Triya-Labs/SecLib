@@ -63,6 +63,8 @@ The calculation ignores fillets, rounded corners and flange taper, so each shape
 
 The app reads the generated files in `public/catalogue/` and `app/lib/catalogue-manifest.ts`. The raw data they come from is not in this repository, because the repository is public. The generated files are obfuscated, which deters casual copying but does not prevent extraction.
 
+The build applies the corrections in `scripts/catalogue-corrections.mjs`, which fixes errors in the raw data where the right value is clear. The raw file is never edited. Each corrected section keeps its source values, and the app shows them.
+
 To change the data, put the raw file at `catalogue-source/sections.private.json` (ignored by git), then:
 
 ```sh

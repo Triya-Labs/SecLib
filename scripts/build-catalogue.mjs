@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { correctSection } from "./catalogue-corrections.mjs";
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = join(projectRoot, "catalogue-source", "sections.private.json");
@@ -36,11 +37,14 @@ function protect(bytes, salt) {
 }
 
 const shards = {};
+let corrected = 0;
 
 for (const [regionIndex, region] of source.regions.entries()) {
   const rows = source.sections
     .filter((section) => section.region === region.key)
-    .map((section) => {
+    .map((original) => {
+      const section = correctSection(original);
+      if (section.corrections) corrected += 1;
       const dimensions = { ...section.dimensions };
       delete dimensions.odSource;
 
@@ -58,6 +62,7 @@ for (const [regionIndex, region] of source.regions.entries()) {
         dimensions,
         properties,
         section.geometryComplete,
+        ...(section.corrections ? [section.corrections] : []),
       ];
     });
 
@@ -102,5 +107,5 @@ export const CATALOGUE_CIPHER = ${JSON.stringify(cipher)} as const;
 writeFileSync(manifestPath, manifest);
 
 console.log(
-  `Built ${source.sections.length.toLocaleString()} sections into ${Object.keys(shards).length} protected regional shards.`,
+  `Built ${source.sections.length.toLocaleString()} sections into ${Object.keys(shards).length} protected regional shards, with ${corrected} corrected.`,
 );
