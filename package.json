@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "audit": "node --experimental-strip-types scripts/audit-properties.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "deploy": "npm run build && wrangler pages deploy dist"
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "react": "19.2.6",

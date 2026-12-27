@@ -4,31 +4,30 @@ A steel section library that installs as an app and works offline. It holds 4,92
 
 React, TypeScript and Vite. It is a static site: no server, database, login or API keys.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
 
-In the Cloudflare dashboard, create a **Pages** project (not a Worker), connect it to this GitHub repository, and use these settings:
+SecLib deploys as a Cloudflare Worker that serves static files. In the Cloudflare dashboard, open **Workers & Pages**, create an application, and import this GitHub repository:
 
 | Setting | Value |
 | --- | --- |
+| Project name | `seclib` |
 | Production branch | `main` |
-| Framework preset | React (Vite), or None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
+| Build command | Leave blank |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | Leave blank |
 | Environment variables | None |
 
-The Node version comes from `.node-version`. Cloudflare rebuilds the site on every push. Add your own domain on the project's **Custom domains** screen. The app must be served from the root of a domain or subdomain.
+`wrangler.toml` builds the app before each deploy. Cloudflare redeploys on every push to `main`. Add your own domain in the Worker's settings, under **Domains & Routes**. The app must be served from the root of a domain or subdomain.
+
+If you name the project something other than `seclib`, change `name` in `wrangler.toml` to match.
 
 To deploy from a terminal instead:
 
 ```sh
 npm ci
 npx wrangler login
-npx wrangler pages project create seclib --production-branch main   # once
 npm run deploy
 ```
-
-If you name the Pages project something other than `seclib`, change `name` in `wrangler.toml` to match.
 
 ## Run locally
 
