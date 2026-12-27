@@ -31,7 +31,7 @@ npm run deploy
 
 ## Run locally
 
-Needs Node 22.13 or later.
+Needs Node 22.19 or later.
 
 ```sh
 npm ci
