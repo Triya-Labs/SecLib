@@ -1,0 +1,11 @@
+{
+  "$schema": "./oet-tool.schema.json",
+  "schemaVersion": 1,
+  "id": "seclib",
+  "name": "SecLib",
+  "category": "Structural",
+  "status": "live",
+  "homepageUrl": "https://www.openengtools.com",
+  "processing": "local",
+  "offline": true
+}
